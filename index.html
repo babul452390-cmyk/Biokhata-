@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biokhata — বাংলাদেশের নিজস্ব সোশ্যাল নেটওয়ার্ক</title>
+  <style>
+/* ============================================
+   BIOKHATA.COM — Global Stylesheet
+   Dark Glassmorphism Social Network
+============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sour+Gummy:wght@400;600;700;900&display=swap');
+
+:root {
+  --bg-deep:        #0D0F1A;
+  --bg-card:        #161825;
+  --bg-card2:       #1C1F30;
+  --bg-hover:       #1f2235;
+  --indigo:         #5C3BFE;
+  --indigo-light:   #7B5FFF;
+  --indigo-glow:    rgba(92, 59, 254, 0.35);
+  --cyan:           #00D4FF;
+  --cyan-glow:      rgba(0, 212, 255, 0.25);
+  --accent-pink:    #FF3CAC;
+  --accent-green:   #00F5A0;
+  --text-primary:   #F0F2FF;
+  --text-secondary: #8B90B0;
+  --text-muted:     #555A7A;
+  --border:         rgba(255,255,255,0.07);
+  --border-glow:    rgba(92, 59, 254, 0.4);
+  --glass-bg:       rgba(22, 24, 37, 0.8);
+  --radius-sm:      8px;
+  --radius-md:      14px;
+  --radius-lg:      20px;
+  --radius-xl:      28px;
+  --shadow-card:    0 4px 30px rgba(0,0,0,0.4);
+  --shadow-glow:    0 0 30px rgba(92,59,254,0.25);
+  --transition:     all 0.22s cubic-bezier(0.4,0,0.2,1);
+  --font-display:   'Sour Gummy', cursive;
+  --font-body:      'Inter', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 99px; }
+
+/* ─── TYPOGRAPHY ─── */
+h1,h2,h3,h4,h5 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+input,textarea,select,button { font-family: var(--font-body); }
+
+/* ─── UTILITY ─── */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+.gap-4  { gap: 4px; }
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-20 { gap: 20px; }
+.gap-24 { gap: 24px; }
+.text-sm   { font-size: 13px; }
+.text-xs   { font-size: 11px; }
+.text-muted { color: var(--text-secondary); }
+.bold { font-weight: 600; }
+.hidden { display: none !important; }
+
+/* ─── GRADIENT TEXT ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--indigo-light), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: var(--transition);
+}
+.glass-card:hover { border-color: var(--border-glow); }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+  color: #fff;
+  box-shadow: 0 4px 20px var(--indigo-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--indigo-glow);
+}
+.btn-secondary {
+  background: var(--bg-card2);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-glow); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+}
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-hover); }
+.btn-cyan {
+  background: linear-gradient(135deg, var(--cyan), #0099CC);
+  color: #000;
+}
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-lg { padding: 14px 32px; font-size: 16px; border-radius: var(--radius-lg); }
+.btn-icon {
+  width: 40px; height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.btn-icon:hover { color: var(--text-primary); border-color: var(--border-glow); background: var(--bg-hover); }
+
+/* ─── AVATAR ─── */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.avatar-sm  { width: 32px;  height: 32px; }
+.avatar-md  { width: 44px;  height: 44px; }
+.avatar-lg  { width: 60px;  height: 60px; }
+.avatar-xl  { width: 90px;  height: 90px; border-width: 3px; }
+.avatar-xxl { width: 120px; height: 120px; border-width: 3px; }
+
+.avatar-online { position: relative; }
+.avatar-online::after {
+  content: '';
+  position: absolute;
+  width: 11px; height: 11px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  border: 2px solid var(--bg-deep);
+  bottom: 1px; right: 1px;
+}
+
+/* ─── BADGE ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px; height: 18px;
+  padding: 0 5px;
+  background: var(--accent-pink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 99px;
+  border: 2px solid var(--bg-deep);
+}
+.badge-indigo { background: var(--indigo); }
+
+/* ─── INPUT ─── */
+.input-field {
+  width: 100%;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+}
+.input-field::placeholder { color: var(--text-muted); }
+.input-field:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-glow); }
+
+.input-wrap {
+  position: relative;
+}
+.input-wrap .input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.input-wrap .input-field { padding-left: 42px; }
+
+/* ─── NAV (Shared) ─── */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  background: rgba(13,15,26,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  gap: 16px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--indigo-light), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+.nav-search {
+  flex: 1;
+  max-width: 300px;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav-tab svg { width: 22px; height: 22px; }
+.nav-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.nav-tab.active { color: var(--indigo-light); }
+.nav-tab.active svg { stroke: var(--indigo-light); }
+
+.nav-tab .tab-indicator {
+  width: 28px; height: 3px;
+  background: var(--indigo);
+  border-radius: 99px;
+  margin-top: 2px;
+  display: none;
+}
+.nav-tab.active .tab-indicator { display: block; }
+
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 240px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  padding: 16px 12px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+.sidebar-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+.sidebar-link:hover { color: var(--text-primary); background: var(--bg-hover); }
+.sidebar-link.active { color: var(--indigo-light); background: rgba(92,59,254,0.12); }
+
+.sidebar-section {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  padding: 16px 14px 6px;
+}
+
+/* ─── RIGHT SIDEBAR ─── */
+.right-sidebar {
+  position: fixed;
+  top: 60px;
+  right: 0;
+  width: 300px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  padding: 16px 12px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── MAIN LAYOUT ─── */
+.app-layout {
+  padding-top: 60px;
+  display: grid;
+  grid-template-columns: 240px 1fr 300px;
+  min-height: 100vh;
+}
+
+.main-content {
+  padding: 20px;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── POST CARD ─── */
+.post-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.post-card:hover { border-color: rgba(92,59,254,0.2); }
+
+.post-header { padding: 16px 16px 0; display: flex; align-items: center; gap: 10px; }
+.post-meta { flex: 1; }
+.post-author { font-size: 15px; font-weight: 600; }
+.post-time { font-size: 12px; color: var(--text-muted); }
+.post-body { padding: 12px 16px; font-size: 15px; line-height: 1.65; }
+.post-image { width: 100%; max-height: 500px; object-fit: cover; }
+
+.post-stats {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.post-actions {
+  padding: 4px 8px 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 4px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.action-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.action-btn.liked { color: var(--accent-pink); }
+.action-btn svg { width: 18px; height: 18px; }
+
+/* ─── STORY ─── */
+.stories-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  scrollbar-width: none;
+}
+.stories-row::-webkit-scrollbar { display: none; }
+
+.story-item {
+  flex-shrink: 0;
+  width: 100px;
+  height: 170px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+.story-item:hover { transform: scale(1.03); border-color: var(--indigo); }
+
+.story-item img { width: 100%; height: 100%; object-fit: cover; }
+
+.story-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.75));
+}
+
+.story-avatar {
+  position: absolute;
+  top: 8px; left: 8px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--indigo);
+  object-fit: cover;
+}
+
+.story-name {
+  position: absolute;
+  bottom: 8px; left: 8px; right: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.add-story {
+  background: var(--bg-card2);
+  border: 2px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 14px;
+  gap: 6px;
+}
+.add-story .story-plus {
+  width: 40px; height: 40px;
+  background: var(--indigo);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  font-size: 22px;
+  color: #fff;
+}
+
+/* ─── POST COMPOSER ─── */
+.composer {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+.composer-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.composer-input {
+  flex: 1;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 10px 18px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.composer-input:hover { border-color: var(--border-glow); color: var(--text-primary); }
+.composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.composer-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.composer-action:hover { background: var(--bg-hover); color: var(--text-primary); }
+.composer-action svg { width: 18px; height: 18px; }
+
+/* ─── NOTIFICATION DROPDOWN ─── */
+.notif-dot {
+  position: relative;
+}
+.notif-dot::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--accent-pink);
+  border-radius: 50%;
+  top: 6px; right: 6px;
+  border: 2px solid var(--bg-deep);
+}
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  width: 90%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: translateY(20px);
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h3 { font-size: 18px; font-weight: 700; }
+.modal-body { padding: 20px; }
+
+/* ─── STORY VIEWER ─── */
+.story-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.story-viewer-overlay.open { opacity: 1; pointer-events: all; }
+
+/* ─── GLOW EFFECTS ─── */
+.glow-indigo { box-shadow: var(--shadow-glow); }
+.glow-cyan { box-shadow: 0 0 30px rgba(0,212,255,0.2); }
+
+/* ─── CHIP / TAG ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.chip-active {
+  background: rgba(92,59,254,0.15);
+  border-color: var(--indigo);
+  color: var(--indigo-light);
+}
+
+/* ─── SEPARATOR ─── */
+.sep {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+
+/* ─── SKELETON ─── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card2) 25%, var(--bg-hover) 50%, var(--bg-card2) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-anim 1.4s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeleton-anim {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── TOOLTIP ─── */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 100;
+}
+[data-tip]:hover::after { opacity: 1; }
+
+/* ─── BOTTOM NAV (Mobile) ─── */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(13,15,26,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 1000;
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-around;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1200px) {
+  .app-layout { grid-template-columns: 240px 1fr; }
+  .right-sidebar { display: none; }
+}
+@media (max-width: 768px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main-content { padding: 12px; }
+  .bottom-nav { display: flex; }
+  body { padding-bottom: 56px; }
+  .nav-tabs { display: none; }
+  .nav-search { max-width: none; }
+}
+
+</style>
+  <style>
+    body { overflow-x: hidden; }
+
+    /* ─── HERO BG ─── */
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 500px; height: 500px; background: var(--indigo); top: -100px; left: -100px; }
+    .orb2 { width: 400px; height: 400px; background: var(--cyan); bottom: -100px; right: -100px; animation-delay: -4s; }
+    .orb3 { width: 300px; height: 300px; background: var(--accent-pink); top: 40%; left: 40%; animation-delay: -2s; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    /* ─── LANDING ─── */
+    .landing {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+    }
+    .landing-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 60px 40px;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .feature-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ─── AUTH CARD ─── */
+    .auth-card {
+      background: rgba(22, 24, 37, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(30px);
+      padding: 32px;
+      box-shadow: 0 8px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--border-glow);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      background: var(--bg-deep);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .auth-tab.active {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .auth-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin: 4px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .social-auth {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card2);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--border-glow); color: var(--text-primary); }
+
+    /* ─── FEATURES SECTION ─── */
+    .features {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 60px;
+    }
+    .features-title {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    .features-sub {
+      text-align: center;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: rgba(22, 24, 37, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+    }
+    .feature-card:hover { border-color: var(--border-glow); transform: translateY(-4px); }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    .feature-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ─── MOCKUP PREVIEW ─── */
+    .preview-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 60px 80px;
+      text-align: center;
+    }
+    .preview-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .preview-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .preview-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; }
+      .hero-title { font-size: 38px; }
+      .landing-nav { padding: 16px 20px; }
+      .features { padding: 60px 20px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .preview-section { padding: 20px 20px 60px; }
+      .footer { padding: 24px 20px; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── ANIMATED GRADIENT TEXT KEYFRAME ─── */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-gradient {
+      background: linear-gradient(135deg, var(--indigo-light), var(--cyan), var(--accent-pink), var(--indigo-light));
+      background-size: 300% 300%;
+      animation: gradientShift 4s ease infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body>
+  <!-- ─── BG ORBS ─── -->
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="landing">
+    <!-- ─── TOP NAV ─── -->
+    <nav class="landing-nav">
+      <div class="landing-logo">🌐 Biokhata</div>
+      <div class="flex gap-8">
+        <button class="btn btn-ghost" onclick="showRegister()">নতুন অ্যাকাউন্ট</button>
+        <button class="btn btn-primary" onclick="showLogin()">লগইন করুন</button>
+      </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="feature-pill" style="display:inline-flex;margin-bottom:16px;border-color:var(--indigo);color:var(--indigo-light);">
+          🇧🇩 বাংলাদেশের প্রথম প্রিমিয়াম সোশ্যাল নেটওয়ার্ক
+        </div>
+        <h1 class="hero-title">
+          সংযুক্ত হও,<br>
+          <span class="animated-gradient">ভিন্নভাবে।</span>
+        </h1>
+        <p class="hero-subtitle">
+          Biokhata-তে আছে AI-powered ফিড, রিয়েল-টাইম চ্যাট, ভিডিও রিলস, মার্কেটপ্লেস এবং আরও অনেক কিছু — সব বাংলায়, সব তোমার জন্য।
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="goToFeed()">
+            🚀 এখনই শুরু করো
+          </button>
+          <button class="btn btn-secondary btn-lg" onclick="learnMore()">
+            আরও জানো
+          </button>
+        </div>
+        <div class="feature-pills">
+          <div class="feature-pill">🤖 AI ফিড</div>
+          <div class="feature-pill">🎬 রিলস</div>
+          <div class="feature-pill">💬 লাইভ চ্যাট</div>
+          <div class="feature-pill">🛒 মার্কেট</div>
+          <div class="feature-pill">🔒 নিরাপদ</div>
+          <div class="feature-pill">🌙 ডার্ক মোড</div>
+        </div>
+      </div>
+
+      <!-- ─── AUTH CARD ─── -->
+      <div class="auth-card" id="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">লগইন</button>
+          <button class="auth-tab" id="tab-register" onclick="switchTab('register')">রেজিস্ট্রেশন</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+          <div class="auth-form">
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" class="input-field" placeholder="ইমেইল বা মোবাইল নম্বর">
+            </div>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" class="input-field" placeholder="পাসওয়ার্ড">
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goToFeed()">
+              লগইন করুন
+            </button>
+            <a href="#" style="text-align:center;font-size:13px;color:var(--indigo-light);">পাসওয়ার্ড ভুলে গেছ?</a>
+          </div>
+          <div class="divider" style="margin:16px 0;">অথবা</div>
+          <div class="social-auth">
+            <button class="social-btn" onclick="goToFeed()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Google
+            </button>
+            <button class="social-btn" onclick="goToFeed()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2" stroke="none"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </button>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" style="display:none;">
+          <div class="auth-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <input type="text" class="input-field" placeholder="নাম">
+              <input type="text" class="input-field" placeholder="ইউজারনেম">
+            </div>
+            <input type="email" class="input-field" placeholder="ইমেইল">
+            <input type="tel" class="input-field" placeholder="মোবাইল নম্বর">
+            <input type="password" class="input-field" placeholder="পাসওয়ার্ড">
+            <input type="password" class="input-field" placeholder="পাসওয়ার্ড নিশ্চিত করো">
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+              <input type="checkbox" style="margin-top:2px;accent-color:var(--indigo);">
+              আমি <a href="#" style="color:var(--indigo-light);margin:0 4px;">শর্তাবলী</a> এবং <a href="#" style="color:var(--indigo-light);margin:0 4px;">গোপনীয়তা নীতি</a> মানি
+            </label>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goToFeed()">
+              অ্যাকাউন্ট তৈরি করো 🎉
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FEATURES ─── -->
+    <section class="features" id="features">
+      <div class="feature-pill" style="margin:0 auto 16px;display:flex;width:fit-content;border-color:var(--cyan);color:var(--cyan);">✨ Facebook-এর চেয়ে উন্নত</div>
+      <h2 class="features-title">কী কী পাবে Biokhata-তে?</h2>
+      <p class="features-sub">প্রতিটি ফিচার তোমার জন্য, বাংলায়, বাংলাদেশীদের জন্য তৈরি</p>
+
+      <div class="features-grid">
+        <div class="feature-card" style="--grad:linear-gradient(90deg,var(--indigo),var(--cyan));">
+          <div class="feature-icon" style="background:rgba(92,59,254,0.15);">🤖</div>
+          <h3>AI-Powered ফিড</h3>
+          <p>তোমার পছন্দ অনুযায়ী স্মার্ট ফিড। AI বুঝবে কোন কন্টেন্ট তুমি ভালোবাসো।</p>
+        </div>
+        <div class="feature-card" style="--grad:linear-gradient(90deg,var(--cyan),var(--accent-green));">
+          <div class="feature-icon" style="background:rgba(0,212,255,0.12);">🎬</div>
+          <h3>বাংলা রিলস</h3>
+          <p>শর্ট ভিডিও দেখো এবং শেয়ার করো। বাংলা কন্টেন্ট ক্রিয়েটরদের জন্য বিশেষ সুযোগ।</p>
+        </div>
+        <div class="feature-card" style="--grad:linear-gradient(90deg,var(--accent-pink),var(--indigo));">
+          <div class="feature-icon" style="background:rgba(255,60,172,0.12);">💬</div>
+          <h3>রিয়েল-টাইম চ্যাট</h3>
+          <p>বন্ধুদের সাথে তাৎক্ষণিক মেসেজ, ভয়েস নোট, ফাইল শেয়ার এবং গ্রুপ চ্যাট।</p>
+        </div>
+        <div class="feature-card" style="--grad:linear-gradient(90deg,var(--accent-green),var(--cyan));">
+          <div class="feature-icon" style="background:rgba(0,245,160,0.12);">🛒</div>
+          <h3>বাংলা মার্কেটপ্লেস</h3>
+          <p>কেনা-বেচা করো সহজে। bKash/Nagad পেমেন্ট সাপোর্টসহ সুরক্ষিত ট্রানজেকশন।</p>
+        </div>
+        <div class="feature-card" style="--grad:linear-gradient(90deg,var(--indigo),var(--accent-pink));">
+          <div class="feature-icon" style="background:rgba(92,59,254,0.15);">🔒</div>
+          <h3>উন্নত নিরাপত্তা</h3>
+          <p>E2E এনক্রিপশন, টু-ফ্যাক্টর অথেন্টিকেশন এবং AI-powered কন্টেন্ট মডারেশন।</p>
+        </div>
+        <div class="feature-card" style="--grad:linear-gradient(90deg,var(--cyan),var(--indigo));">
+          <div class="feature-icon" style="background:rgba(0,212,255,0.12);">📊</div>
+          <h3>ক্রিয়েটর ড্যাশবোর্ড</h3>
+          <p>তোমার কন্টেন্টের বিস্তারিত বিশ্লেষণ। আয় করো সরাসরি তোমার পোস্ট থেকে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <div style="max-width:1100px;margin:0 auto;padding:0 60px 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;position:relative;z-index:1;">
+      <div class="glass-card" style="padding:28px;">
+        <div style="font-size:36px;font-weight:900;" class="gradient-text">৫০০K+</div>
+        <div style="color:var(--text-muted);font-size:14px;margin-top:4px;">সক্রিয় ব্যবহারকারী</div>
+      </div>
+      <div class="glass-card" style="padding:28px;">
+        <div style="font-size:36px;font-weight:900;" class="gradient-text">১২M+</div>
+        <div style="color:var(--text-muted);font-size:14px;margin-top:4px;">দৈনিক পোস্ট</div>
+      </div>
+      <div class="glass-card" style="padding:28px;">
+        <div style="font-size:36px;font-weight:900;" class="gradient-text">৬৪</div>
+        <div style="color:var(--text-muted);font-size:14px;margin-top:4px;">জেলায় উপস্থিতি</div>
+      </div>
+      <div class="glass-card" style="padding:28px;">
+        <div style="font-size:36px;font-weight:900;" class="gradient-text">৯৮%</div>
+        <div style="color:var(--text-muted);font-size:14px;margin-top:4px;">ব্যবহারকারী সন্তুষ্টি</div>
+      </div>
+    </div>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+      <div class="landing-logo" style="font-size:20px;">🌐 Biokhata</div>
+      <div class="footer-links">
+        <a href="#">আমাদের সম্পর্কে</a>
+        <a href="#">ক্যারিয়ার</a>
+        <a href="#">গোপনীয়তা নীতি</a>
+        <a href="#">শর্তাবলী</a>
+        <a href="#">সহায়তা</a>
+        <a href="#">বিজ্ঞাপন দিন</a>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);">© ২০২৫ Biokhata.com — Made with ❤️ in Bangladesh</div>
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const loginTab = document.getElementById('tab-login');
+      const registerTab = document.getElementById('tab-register');
+      if (tab === 'login') {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        loginTab.classList.add('active');
+        registerTab.classList.remove('active');
+      } else {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+        loginTab.classList.remove('active');
+        registerTab.classList.add('active');
+      }
+    }
+    function showLogin() { switchTab('login'); document.getElementById('auth-card').scrollIntoView({ behavior: 'smooth' }); }
+    function showRegister() { switchTab('register'); document.getElementById('auth-card').scrollIntoView({ behavior: 'smooth' }); }
+    function goToFeed() { window.location.href = 'feed.html'; }
+    function learnMore() { document.getElementById('features').scrollIntoView({ behavior: 'smooth' }); }
+  </script>
+</body>
+</html>
